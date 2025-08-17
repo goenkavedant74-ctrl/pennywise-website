@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PennyWise - Transactions</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: linear-gradient(to right,#0f2027,#203a43,#2c5364); color: white; text-align: center; padding: 20px;}
+    h1 { margin-bottom: 20px; }
+    table { margin: auto; width: 80%; border-collapse: collapse; }
+    th, td { border: 1px solid white; padding: 10px; }
+    .income { color: lightgreen; }
+    .expense { color: red; }
+    .nav { margin-top: 20px; }
+    .nav a { color: #fff; text-decoration: none; margin: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>📑 Transactions</h1>
+  <table>
+    <thead>
+      <tr><th>Description</th><th>Amount</th><th>Type</th></tr>
+    </thead>
+    <tbody id="transactionList"></tbody>
+  </table>
+
+  <div class="nav">
+    <a href="index.html">🏠 Dashboard</a>
+    <a href="summary.html">🤖 AI Summary</a>
+  </div>
+
+  <script>
+    let data = JSON.parse(localStorage.getItem("transactions")) || [];
+    let list = document.getElementById("transactionList");
+    if (data.length === 0) {
+      list.innerHTML = "<tr><td colspan='3'>No transactions found</td></tr>";
+    } else {
+      data.forEach(t => {
+        let row = `<tr>
+          <td>${t.desc}</td>
+          <td>₹${t.amount}</td>
+          <td class="${t.type}">${t.type}</td>
+        </tr>`;
+        list.innerHTML += row;
+      });
+    }
+  </script>
+</body>
+</html>

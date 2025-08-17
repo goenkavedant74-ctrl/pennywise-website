@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PennyWise - AI Summary</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: linear-gradient(to right,#232526,#414345); color: white; text-align: center; padding: 20px;}
+    h1 { margin-bottom: 20px; }
+    .container { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px; max-width: 600px; margin: auto; }
+    button { background: #27ae60; border: none; padding: 10px 20px; font-size: 16px; border-radius: 8px; cursor: pointer; color: white; margin-top: 15px; }
+    button:hover { background: #2ecc71; }
+    .output { margin-top: 20px; text-align: left; white-space: pre-wrap; }
+    .nav { margin-top: 20px; }
+    .nav a { color: #fff; text-decoration: none; margin: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>🤖 AI Expense Summary</h1>
+  <div class="container">
+    <p>Click below to generate a smart summary of your expenses.</p>
+    <button onclick="generateSummary()">Generate Summary</button>
+    <div class="output" id="summaryOutput"></div>
+  </div>
+
+  <div class="nav">
+    <a href="index.html">🏠 Dashboard</a>
+    <a href="transactions.html">📑 Transactions</a>
+  </div>
+
+  <script>
+    function generateSummary() {
+      let data = JSON.parse(localStorage.getItem("transactions")) || [];
+      if (data.length === 0) {
+        document.getElementById("summaryOutput").innerText = "No expense data found. Please add transactions first.";
+        return;
+      }
+
+      let totalIncome = 0, totalExpense = 0;
+      data.forEach(t => {
+        if (t.type === "income") totalIncome += parseFloat(t.amount);
+        else totalExpense += parseFloat(t.amount);
+      });
+
+      let balance = totalIncome - totalExpense;
+      let advice = "";
+
+      if (totalExpense > totalIncome) {
+        advice = "⚠️ Your expenses are higher than income. Reduce unnecessary spending!";
+      } else if (totalExpense > totalIncome * 0.7) {
+        advice = "📉 Expenses are quite high. Try saving at least 30% of your income.";
+      } else {
+        advice = "✅ Great job! You're saving well. Keep it up!";
+      }
+
+      let summary =
+        `💵 Total Income: ₹${totalIncome}\n` +
+        `💸 Total Expense: ₹${totalExpense}\n` +
+        `📊 Balance: ₹${balance}\n\n` +
+        `🤖 Suggestion: ${advice}`;
+
+      document.getElementById("summaryOutput").innerText = summary;
+    }
+  </script>
+</body>
+</html>
